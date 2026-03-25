@@ -1,0 +1,209 @@
+pseudocodigo Clinica UTC
+
+    Definir MAX_PACIENTES Como Entero <- 50
+    Definir MAX_MEDICOS Como Entero <- 10
+    Definir MAX_DIAS Como Entero <- 5
+    Definir MAX_HORAS Como Entero <- 5
+
+    // Arreglos de pacientes
+    Definir expediente[MAX_PACIENTES] Como Entero
+    Definir nombrePaciente[MAX_PACIENTES] Como Cadena
+    Definir edadPaciente[MAX_PACIENTES] Como Entero
+    Definir telefonoPaciente[MAX_PACIENTES] Como Cadena
+    Definir historialPaciente[MAX_PACIENTES] Como Cadena
+    Definir totalPacientes Como Entero <- 0
+    Definir siguienteExpediente Como Entero <- 1000
+
+    // Arreglos de médicos
+    Definir codigoMedico[MAX_MEDICOS] Como Entero
+    Definir nombreMedico[MAX_MEDICOS] Como Cadena
+    Definir especialidadMedico[MAX_MEDICOS] Como Cadena
+    Definir totalMedicos Como Entero <- 0
+    Definir siguienteCodigoMedico Como Entero <- 1
+
+    // Matriz de citas
+    Definir citaPaciente[MAX_MEDICOS, MAX_DIAS * MAX_HORAS] Como Entero
+    Definir citaEstado[MAX_MEDICOS, MAX_DIAS * MAX_HORAS] Como Entero
+
+    Definir opcion, i, j, dia, hora, col Como Entero
+
+    // Inicializar matriz
+    Para i <- 0 Hasta MAX_MEDICOS - 1 Hacer
+        Para j <- 0 Hasta (MAX_DIAS * MAX_HORAS) - 1 Hacer
+            citaPaciente[i, j] <- -1
+            citaEstado[i, j] <- 0
+        FinPara
+    FinPara
+
+    Repetir
+        Escribir "1. Registrar paciente"
+        Escribir "2. Mostrar pacientes"
+        Escribir "3. Registrar medico"
+        Escribir "4. Mostrar medicos"
+        Escribir "5. Programar cita"
+        Escribir "6. Mostrar citas"
+        Escribir "7. Atender cita"
+        Escribir "8. Ver historial"
+        Escribir "0. Salir"
+        Leer opcion
+
+        Segun opcion Hacer
+
+            1:
+                Si totalPacientes < MAX_PACIENTES Entonces
+                    Escribir "Nombre: "
+                    Leer nombrePaciente[totalPacientes]
+                    Escribir "Edad: "
+                    Leer edadPaciente[totalPacientes]
+                    Escribir "Telefono: "
+                    Leer telefonoPaciente[totalPacientes]
+
+                    expediente[totalPacientes] <- siguienteExpediente
+                    historialPaciente[totalPacientes] <- "Sin historial"
+
+                    totalPacientes <- totalPacientes + 1
+                    siguienteExpediente <- siguienteExpediente + 1
+                Sino
+                    Escribir "No se pueden registrar mas pacientes"
+                FinSi
+            FinCaso
+
+            2:
+                Para i <- 0 Hasta totalPacientes - 1 Hacer
+                    Escribir expediente[i], nombrePaciente[i], edadPaciente[i], telefonoPaciente[i]
+                FinPara
+            FinCaso
+
+            3:
+                Si totalMedicos < MAX_MEDICOS Entonces
+                    codigoMedico[totalMedicos] <- siguienteCodigoMedico
+
+                    Escribir "Nombre del medico: "
+                    Leer nombreMedico[totalMedicos]
+                    Escribir "Especialidad: "
+                    Leer especialidadMedico[totalMedicos]
+
+                    totalMedicos <- totalMedicos + 1
+                    siguienteCodigoMedico <- siguienteCodigoMedico + 1
+                Sino
+                    Escribir "No se pueden registrar mas medicos"
+                FinSi
+            FinCaso
+
+            4:
+                Para i <- 0 Hasta totalMedicos - 1 Hacer
+                    Escribir codigoMedico[i], nombreMedico[i], especialidadMedico[i]
+                FinPara
+            FinCaso
+
+            5:
+                Definir numExp, codMed, posPaciente, posMedico Como Entero
+                posPaciente <- -1
+                posMedico <- -1
+
+                Escribir "Numero de expediente: "
+                Leer numExp
+
+                Para i <- 0 Hasta totalPacientes - 1 Hacer
+                    Si expediente[i] = numExp Entonces
+                        posPaciente <- i
+                    FinSi
+                FinPara
+
+                Escribir "Codigo del medico: "
+                Leer codMed
+
+                Para i <- 0 Hasta totalMedicos - 1 Hacer
+                    Si codigoMedico[i] = codMed Entonces
+                        posMedico <- i
+                    FinSi
+                FinPara
+
+                Escribir "Dia: "
+                Leer dia
+                Escribir "Hora: "
+                Leer hora
+
+                col <- dia * MAX_HORAS + hora
+
+                Si citaEstado[posMedico, col] = 0 Entonces
+                    citaPaciente[posMedico, col] <- posPaciente
+                    citaEstado[posMedico, col] <- 1
+                    Escribir "Cita programada"
+                Sino
+                    Escribir "Espacio ocupado"
+                FinSi
+            FinCaso
+
+            6:
+                Para i <- 0 Hasta totalMedicos - 1 Hacer
+                    Escribir "Medico: ", nombreMedico[i]
+                    Para j <- 0 Hasta (MAX_DIAS * MAX_HORAS) - 1 Hacer
+                        Si citaEstado[i, j] <> 0 Entonces
+                            Escribir "Cita registrada en posicion: ", j
+                        FinSi
+                    FinPara
+                FinPara
+            FinCaso
+
+            7:
+                Definir codMed, posMedico Como Entero
+                Escribir "Codigo del medico: "
+                Leer codMed
+
+                posMedico <- -1
+                Para i <- 0 Hasta totalMedicos - 1 Hacer
+                    Si codigoMedico[i] = codMed Entonces
+                        posMedico <- i
+                    FinSi
+                FinPara
+
+                Escribir "Dia: "
+                Leer dia
+                Escribir "Hora: "
+                Leer hora
+
+                col <- dia * MAX_HORAS + hora
+
+                Si citaEstado[posMedico, col] = 1 Entonces
+                    citaEstado[posMedico, col] <- 2
+                    historialPaciente[citaPaciente[posMedico, col]] <- "Consulta atendida"
+                    Escribir "Cita atendida"
+                Sino
+                    Escribir "No hay cita programada"
+                FinSi
+            FinCaso
+
+            8:
+                Definir numExp, posPaciente Como Entero
+                posPaciente <- -1
+
+                Escribir "Numero de expediente: "
+                Leer numExp
+
+                Para i <- 0 Hasta totalPacientes - 1 Hacer
+                    Si expediente[i] = numExp Entonces
+                        posPaciente <- i
+                    FinSi
+                FinPara
+
+                Si posPaciente <> -1 Entonces
+                    Escribir "Historial: ", historialPaciente[posPaciente]
+                Sino
+                    Escribir "Paciente no encontrado"
+                FinSi
+            FinCaso
+
+            0:
+                Escribir "Saliendo del sistema"
+            FinCaso
+
+            De Otro Modo:
+                Escribir "Opcion incorrecta"
+            FinCaso
+
+        FinSegun
+
+    Hasta Que opcion = 0
+
+FinProceso
